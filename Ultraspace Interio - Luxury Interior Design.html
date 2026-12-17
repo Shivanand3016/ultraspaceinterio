@@ -1,0 +1,1435 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ultraspace Interio — Modern Architectural Interiors</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Playfair Display (Editorial Serif) & Plus Jakarta Sans (Clean Modern Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            linen: '#FAF8F5',
+            linenDark: '#F2EEE8',
+            card: '#FFFFFF',
+            charcoal: '#1A1A1A',
+            stone: '#6B655E',
+            bronze: '#B08D57',
+            bronzeDark: '#967645',
+            bronzeSoft: '#F6F0E6',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-primary: #FAF8F5;
+      --bg-card: #FFFFFF;
+      --text-primary: #1A1A1A;
+      --text-secondary: #6B655E;
+      --accent-bronze: #B08D57;
+      --border-soft: rgba(26, 26, 26, 0.08);
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Subtle hairline borders */
+    .hairline {
+      border-color: var(--border-soft);
+    }
+
+    /* Glassy sticky nav */
+    .glass-nav {
+      background: rgba(250, 248, 245, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(26, 26, 26, 0.07);
+    }
+
+    /* Smooth scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Active filter & tier pill styles */
+    .filter-tab.active {
+      background-color: #1A1A1A;
+      color: #FFFFFF;
+      border-color: #1A1A1A;
+    }
+
+    .tier-pill.active {
+      background-color: #B08D57;
+      color: #FFFFFF;
+      border-color: #B08D57;
+      box-shadow: 0 4px 12px rgba(176, 141, 87, 0.25);
+    }
+
+    /* Custom toggle switch */
+    .unit-toggle:checked + .toggle-track {
+      background-color: #B08D57;
+    }
+    .unit-toggle:checked + .toggle-track .toggle-thumb {
+      transform: translateX(1.25rem);
+    }
+
+    /* Pulse ring for video reel play button */
+    @keyframes reelPulse {
+      0% { transform: scale(1); opacity: 0.7; }
+      100% { transform: scale(1.65); opacity: 0; }
+    }
+    .video-card:hover .play-pulse {
+      animation: reelPulse 1.4s ease-out infinite;
+    }
+
+    /* Horizontal snap scroll for mobile video reels */
+    .reel-scroll {
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+    }
+    .reel-scroll > * {
+      scroll-snap-align: start;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Clean number input styling */
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-bronze selection:text-white">
+
+  <!-- 1. STICKY NAVIGATION BAR -->
+  <header class="fixed top-0 left-0 right-0 z-50 glass-nav">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between">
+      <!-- Brand Wordmark -->
+      <a href="#hero" class="flex items-center gap-3 group">
+        <span class="w-9 h-9 rounded-xl bg-charcoal text-white flex items-center justify-center shadow-sm group-hover:bg-bronze transition-colors">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1H4a1 1 0 01-1-1v-9.5z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 21v-7h6v7" />
+          </svg>
+        </span>
+        <div class="leading-tight">
+          <span class="block font-serif text-lg sm:text-xl font-semibold tracking-tight text-charcoal">
+            Ultraspace Interio
+          </span>
+          <span class="block text-[10px] uppercase tracking-[0.22em] text-bronze font-semibold">
+            Architectural Interiors
+          </span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden lg:flex items-center gap-8 text-sm font-medium text-stone">
+        <a href="#services" class="hover:text-charcoal transition-colors">Services</a>
+        <a href="#calculator" class="hover:text-charcoal transition-colors">Quote Calculator</a>
+        <a href="#testimonials" class="hover:text-charcoal transition-colors">Testimonials</a>
+        <a href="#portfolio" class="hover:text-charcoal transition-colors">Portfolio</a>
+        <a href="#process" class="hover:text-charcoal transition-colors">Process</a>
+      </nav>
+
+      <!-- Right CTA -->
+      <div class="flex items-center gap-3">
+        <a
+          href="#calculator"
+          class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-charcoal text-white text-xs font-semibold uppercase tracking-[0.1em] hover:bg-bronze transition-all shadow-sm"
+        >
+          Get Free Quote
+        </a>
+
+        <!-- Mobile Menu Button -->
+        <button
+          id="mobile-menu-btn"
+          aria-label="Toggle Menu"
+          class="lg:hidden p-2.5 rounded-xl border hairline bg-white text-charcoal hover:border-bronze transition-colors"
+        >
+          <svg id="menu-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+          <svg id="menu-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-white border-t hairline px-6 py-5 space-y-3 shadow-lg">
+      <a href="#services" class="mobile-link block py-2 text-sm font-medium text-charcoal hover:text-bronze">Services</a>
+      <a href="#calculator" class="mobile-link block py-2 text-sm font-medium text-charcoal hover:text-bronze">Quote Calculator</a>
+      <a href="#testimonials" class="mobile-link block py-2 text-sm font-medium text-charcoal hover:text-bronze">Testimonials</a>
+      <a href="#portfolio" class="mobile-link block py-2 text-sm font-medium text-charcoal hover:text-bronze">Portfolio</a>
+      <a href="#process" class="mobile-link block py-2 text-sm font-medium text-charcoal hover:text-bronze">Process</a>
+      <a
+        href="#calculator"
+        class="mobile-link block text-center mt-2 py-3 rounded-full bg-charcoal text-white text-xs font-semibold uppercase tracking-[0.12em]"
+      >
+        Get Free Quote
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- 2. HERO SECTION -->
+    <section id="hero" class="pt-28 sm:pt-32 pb-16 sm:pb-20 bg-linen">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <!-- Editorial Copy -->
+          <div class="lg:col-span-6 space-y-6">
+            <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-bronzeSoft border border-bronze/25">
+              <span class="w-2 h-2 rounded-full bg-bronze"></span>
+              <span class="text-[11px] font-semibold uppercase tracking-[0.18em] text-bronzeDark">
+                Bengaluru's Trusted Interior Studio
+              </span>
+            </div>
+
+            <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.1] text-charcoal tracking-tight">
+              Thoughtfully Crafted Spaces, <span class="italic text-bronze">Tailored to Your Dimensions.</span>
+            </h1>
+
+            <p class="text-base sm:text-lg text-stone leading-relaxed max-w-xl font-normal">
+              No guesswork, no hidden whole-home packages. Choose the exact units you need—kitchen, wardrobes, bedrooms, foyer, or crockery unit—enter your dimensions, and get a transparent turnkey quote instantly.
+            </p>
+
+            <div class="flex flex-col sm:flex-row gap-3.5 pt-2">
+              <a
+                href="#calculator"
+                class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full bg-charcoal text-white text-xs font-semibold uppercase tracking-[0.12em] hover:bg-bronze transition-all shadow-md"
+              >
+                Calculate Your Quote
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6" />
+                </svg>
+              </a>
+              <a
+                href="#portfolio"
+                class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full bg-white border hairline text-charcoal text-xs font-semibold uppercase tracking-[0.12em] hover:border-bronze hover:text-bronze transition-all"
+              >
+                Explore Portfolio
+              </a>
+            </div>
+          </div>
+
+          <!-- Architectural Hero Imagery -->
+          <div class="lg:col-span-6 relative">
+            <div class="relative rounded-3xl overflow-hidden shadow-2xl border hairline bg-white">
+              <img
+                src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1400&q=85"
+                onerror="this.onerror=null;this.src='https://placehold.co/1200x900/F2EEE8/1A1A1A?text=Ultraspace+Interio';"
+                alt="Bright modern luxury living room interior by Ultraspace Interio"
+                class="w-full h-[380px] sm:h-[480px] object-cover"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-charcoal/40 via-transparent to-transparent"></div>
+            </div>
+
+            <!-- Floating Spec Card -->
+            <div class="hidden sm:flex items-center gap-4 bg-white rounded-2xl p-4 shadow-xl border hairline absolute -bottom-6 -left-6">
+              <div class="w-12 h-12 rounded-xl bg-bronzeSoft flex items-center justify-center text-bronze">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m-6 4h6m-6 4h4M5 4h14a1 1 0 011 1v14a1 1 0 01-1 1H5a1 1 0 01-1-1V5a1 1 0 011-1z" />
+                </svg>
+              </div>
+              <div>
+                <p class="text-[11px] uppercase tracking-[0.14em] text-stone font-semibold">Instant Estimate</p>
+                <p class="text-sm font-bold text-charcoal">Dimension-Based Pricing</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Trust Strip -->
+        <div class="mt-16 sm:mt-20 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+          <div class="bg-white rounded-2xl p-5 border hairline flex items-center gap-4">
+            <span class="w-10 h-10 rounded-full bg-bronzeSoft text-bronze flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l7 4v5c0 5-3.5 8.5-7 9-3.5-.5-7-4-7-9V7l7-4z" />
+              </svg>
+            </span>
+            <div>
+              <p class="font-serif text-lg font-semibold text-charcoal leading-tight">10-Year</p>
+              <p class="text-xs text-stone">Material Warranty</p>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl p-5 border hairline flex items-center gap-4">
+            <span class="w-10 h-10 rounded-full bg-bronzeSoft text-bronze flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="9" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3 2" />
+              </svg>
+            </span>
+            <div>
+              <p class="font-serif text-lg font-semibold text-charcoal leading-tight">On-Time</p>
+              <p class="text-xs text-stone">45-Day Handover</p>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl p-5 border hairline flex items-center gap-4">
+            <span class="w-10 h-10 rounded-full bg-bronzeSoft text-bronze flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1H4a1 1 0 01-1-1v-9.5z" />
+              </svg>
+            </span>
+            <div>
+              <p class="font-serif text-lg font-semibold text-charcoal leading-tight">120+</p>
+              <p class="text-xs text-stone">Completed Homes</p>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl p-5 border hairline flex items-center gap-4">
+            <span class="w-10 h-10 rounded-full bg-bronzeSoft text-bronze flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </span>
+            <div>
+              <p class="font-serif text-lg font-semibold text-charcoal leading-tight">Transparent</p>
+              <p class="text-xs text-stone">Dimension Pricing</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SERVICES & SPACES GRID (6 Exact Units) -->
+    <section id="services" class="py-20 sm:py-24 bg-white border-t hairline">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-[0.2em] text-bronze mb-2">What We Craft</p>
+            <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-charcoal">
+              Services &amp; Modular Spaces
+            </h2>
+          </div>
+          <p class="text-sm text-stone max-w-md leading-relaxed">
+            Click any space below to jump straight to our quote calculator with that unit automatically selected for pricing.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 reveal">
+          <!-- 1. Modular Kitchen -->
+          <button
+            onclick="selectAndScrollToUnit('kitchen')"
+            class="text-left group rounded-3xl overflow-hidden bg-linen border hairline hover:border-bronze hover:shadow-xl transition-all"
+          >
+            <div class="aspect-[16/10] overflow-hidden">
+              <img
+                src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=900&q=80"
+                onerror="this.onerror=null;this.src='https://placehold.co/800x500/F2EEE8/1A1A1A?text=Modular+Kitchen';"
+                alt="Modular Kitchen"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+            </div>
+            <div class="p-6">
+              <div class="flex items-center justify-between mb-1">
+                <h3 class="font-serif text-2xl font-semibold text-charcoal group-hover:text-bronze transition-colors">Modular Kitchen</h3>
+                <span class="text-[11px] font-semibold text-bronze bg-bronzeSoft px-2.5 py-1 rounded-full">3 Tiers</span>
+              </div>
+              <p class="text-xs text-stone leading-relaxed mb-4">Basic, Medium &amp; Premium finishes with soft-close hardware and ergonomic layouts.</p>
+              <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-charcoal group-hover:text-bronze">
+                Estimate this unit
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6" />
+                </svg>
+              </span>
+            </div>
+          </button>
+
+          <!-- 2. Wardrobes -->
+          <button
+            onclick="selectAndScrollToUnit('wardrobe')"
+            class="text-left group rounded-3xl overflow-hidden bg-linen border hairline hover:border-bronze hover:shadow-xl transition-all"
+          >
+            <div class="aspect-[16/10] overflow-hidden">
+              <img
+                src="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=900&q=80"
+                onerror="this.onerror=null;this.src='https://placehold.co/800x500/F2EEE8/1A1A1A?text=Wardrobes';"
+                alt="Custom Wardrobes"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+            </div>
+            <div class="p-6">
+              <div class="flex items-center justify-between mb-1">
+                <h3 class="font-serif text-2xl font-semibold text-charcoal group-hover:text-bronze transition-colors">Wardrobes</h3>
+                <span class="text-[11px] font-semibold text-bronze bg-bronzeSoft px-2.5 py-1 rounded-full">3 Tiers</span>
+              </div>
+              <p class="text-xs text-stone leading-relaxed mb-4">Sliding, hinged &amp; glass wardrobes available in Basic, Medium, and Premium tiers.</p>
+              <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-charcoal group-hover:text-bronze">
+                Estimate this unit
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6" />
+                </svg>
+              </span>
+            </div>
+          </button>
+
+          <!-- 3. Kids Bedroom -->
+          <button
+            onclick="selectAndScrollToUnit('kidsBedroom')"
+            class="text-left group rounded-3xl overflow-hidden bg-linen border hairline hover:border-bronze hover:shadow-xl transition-all"
+          >
+            <div class="aspect-[16/10] overflow-hidden">
+              <img
+                src="https://images.unsplash.com/photo-1617806118233-18e1de247200?auto=format&fit=crop&w=900&q=80"
+                onerror="this.onerror=null;this.src='https://placehold.co/800x500/F2EEE8/1A1A1A?text=Kids+Bedroom';"
+                alt="Kids Bedroom"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+            </div>
+            <div class="p-6">
+              <div class="flex items-center justify-between mb-1">
+                <h3 class="font-serif text-2xl font-semibold text-charcoal group-hover:text-bronze transition-colors">Kids Bedroom</h3>
+                <span class="text-[11px] font-semibold text-stone bg-white px-2.5 py-1 rounded-full border hairline">Custom Fit</span>
+              </div>
+              <p class="text-xs text-stone leading-relaxed mb-4">Study desks, playful storage walls, bunk beds, and safe rounded-edge joinery.</p>
+              <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-charcoal group-hover:text-bronze">
+                Estimate this unit
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6" />
+                </svg>
+              </span>
+            </div>
+          </button>
+
+          <!-- 4. Guest Bedroom -->
+          <button
+            onclick="selectAndScrollToUnit('guestBedroom')"
+            class="text-left group rounded-3xl overflow-hidden bg-linen border hairline hover:border-bronze hover:shadow-xl transition-all"
+          >
+            <div class="aspect-[16/10] overflow-hidden">
+              <img
+                src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=900&q=80"
+                onerror="this.onerror=null;this.src='https://placehold.co/800x500/F2EEE8/1A1A1A?text=Guest+Bedroom';"
+                alt="Guest Bedroom"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+            </div>
+            <div class="p-6">
+              <div class="flex items-center justify-between mb-1">
+                <h3 class="font-serif text-2xl font-semibold text-charcoal group-hover:text-bronze transition-colors">Guest Bedroom</h3>
+                <span class="text-[11px] font-semibold text-stone bg-white px-2.5 py-1 rounded-full border hairline">Custom Fit</span>
+              </div>
+              <p class="text-xs text-stone leading-relaxed mb-4">Calm, hotel-inspired bedding backdrops, compact closets, and warm ambient lighting.</p>
+              <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-charcoal group-hover:text-bronze">
+                Estimate this unit
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6" />
+                </svg>
+              </span>
+            </div>
+          </button>
+
+          <!-- 5. Foyer Area -->
+          <button
+            onclick="selectAndScrollToUnit('foyer')"
+            class="text-left group rounded-3xl overflow-hidden bg-linen border hairline hover:border-bronze hover:shadow-xl transition-all"
+          >
+            <div class="aspect-[16/10] overflow-hidden">
+              <img
+                src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80"
+                onerror="this.onerror=null;this.src='https://placehold.co/800x500/F2EEE8/1A1A1A?text=Foyer+Area';"
+                alt="Foyer Area"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+            </div>
+            <div class="p-6">
+              <div class="flex items-center justify-between mb-1">
+                <h3 class="font-serif text-2xl font-semibold text-charcoal group-hover:text-bronze transition-colors">Foyer Area</h3>
+                <span class="text-[11px] font-semibold text-stone bg-white px-2.5 py-1 rounded-full border hairline">Custom Fit</span>
+              </div>
+              <p class="text-xs text-stone leading-relaxed mb-4">Elegant shoe cabinets, fluted wall panels, warm LED mirrors, and seating ledges.</p>
+              <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-charcoal group-hover:text-bronze">
+                Estimate this unit
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6" />
+                </svg>
+              </span>
+            </div>
+          </button>
+
+          <!-- 6. Crockery Unit -->
+          <button
+            onclick="selectAndScrollToUnit('crockery')"
+            class="text-left group rounded-3xl overflow-hidden bg-linen border hairline hover:border-bronze hover:shadow-xl transition-all"
+          >
+            <div class="aspect-[16/10] overflow-hidden">
+              <img
+                src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=900&q=80"
+                onerror="this.onerror=null;this.src='https://placehold.co/800x500/F2EEE8/1A1A1A?text=Crockery+Unit';"
+                alt="Crockery Unit"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+            </div>
+            <div class="p-6">
+              <div class="flex items-center justify-between mb-1">
+                <h3 class="font-serif text-2xl font-semibold text-charcoal group-hover:text-bronze transition-colors">Crockery Unit</h3>
+                <span class="text-[11px] font-semibold text-stone bg-white px-2.5 py-1 rounded-full border hairline">Custom Fit</span>
+              </div>
+              <p class="text-xs text-stone leading-relaxed mb-4">Tinted glass display cabinets, warm strip lighting, and organized dining storage.</p>
+              <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-charcoal group-hover:text-bronze">
+                Estimate this unit
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6" />
+                </svg>
+              </span>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. INTERACTIVE DIMENSION-BASED QUOTE CALCULATOR (CORE FEATURE) -->
+    <section id="calculator" class="py-20 sm:py-24 bg-linenDark border-t hairline">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <div class="max-w-2xl mb-12 reveal">
+          <p class="text-xs font-semibold uppercase tracking-[0.2em] text-bronze mb-2">Interactive Estimator</p>
+          <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-charcoal mb-3">
+            Dimension-Based Quote Calculator
+          </h2>
+          <p class="text-sm sm:text-base text-stone leading-relaxed">
+            No need to enter your total home square footage. Toggle only the units you need, pick a finish tier for Kitchen &amp; Wardrobe, enter Width &times; Height in feet, and get your live estimate.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <!-- Left: Configurable Unit Cards -->
+          <div id="calculator-units" class="lg:col-span-7 space-y-4">
+            <!-- Rendered dynamically by JavaScript for clean reactive state -->
+          </div>
+
+          <!-- Right: Live Sticky Quote Summary -->
+          <aside class="lg:col-span-5 lg:sticky lg:top-28">
+            <div class="bg-white rounded-3xl p-6 sm:p-8 border hairline shadow-xl">
+              <div class="flex items-center justify-between pb-4 mb-5 border-b hairline">
+                <div>
+                  <p class="text-[10px] font-semibold uppercase tracking-[0.2em] text-bronze">Live Summary</p>
+                  <h3 class="font-serif text-2xl font-semibold text-charcoal">Your Quote Estimate</h3>
+                </div>
+                <span id="selected-count-badge" class="px-3 py-1 rounded-full bg-bronzeSoft text-bronzeDark text-xs font-semibold">
+                  0 Units
+                </span>
+              </div>
+
+              <!-- Itemized List -->
+              <div id="quote-summary-list" class="space-y-3.5 max-h-[300px] overflow-y-auto pr-1 mb-6">
+                <!-- Populated by JS -->
+              </div>
+
+              <!-- Grand Total -->
+              <div class="bg-linen rounded-2xl p-5 border hairline mb-6">
+                <div class="flex items-baseline justify-between gap-4">
+                  <div>
+                    <p class="text-xs font-semibold uppercase tracking-[0.12em] text-stone">Estimated Grand Total</p>
+                    <p class="text-[11px] text-stone/80 mt-0.5">Indicative pricing. Final quote after site measurement.</p>
+                  </div>
+                  <div id="quote-grand-total" class="font-serif text-3xl sm:text-4xl font-bold text-charcoal whitespace-nowrap">
+                    ₹0
+                  </div>
+                </div>
+              </div>
+
+              <!-- Optional Name & Phone inputs -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+                <input
+                  id="client-name"
+                  type="text"
+                  placeholder="Your Name (optional)"
+                  class="w-full px-4 py-3 rounded-xl bg-linen border hairline text-sm text-charcoal placeholder-stone/60 focus:outline-none focus:border-bronze transition-colors"
+                />
+                <input
+                  id="client-phone"
+                  type="tel"
+                  placeholder="Phone Number (optional)"
+                  class="w-full px-4 py-3 rounded-xl bg-linen border hairline text-sm text-charcoal placeholder-stone/60 focus:outline-none focus:border-bronze transition-colors"
+                />
+              </div>
+
+              <!-- Send Quote on WhatsApp -->
+              <button
+                id="whatsapp-quote-btn"
+                onclick="sendQuoteOnWhatsApp()"
+                class="w-full py-4 px-6 rounded-full bg-[#25D366] hover:bg-[#1FB858] text-white text-xs font-bold uppercase tracking-[0.12em] flex items-center justify-center gap-2.5 shadow-lg shadow-emerald-500/20 transition-all"
+              >
+                <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                  <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0012.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.264 8.264 0 01-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 2.2 0 4.27.86 5.82 2.42a8.183 8.183 0 012.41 5.83c.02 4.54-3.68 8.23-8.22 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.07-.11-.23-.17-.48-.29z"/>
+                </svg>
+                Send Quote on WhatsApp
+              </button>
+              <p class="text-[11px] text-center text-stone mt-3">
+                Opens WhatsApp with your itemized dimensions &amp; estimate pre-filled.
+              </p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. AESTHETIC VERTICAL VIDEO TESTIMONIALS (9:16 Editorial Reels) -->
+    <section id="testimonials" class="py-20 sm:py-24 bg-white border-t hairline overflow-hidden">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-[0.2em] text-bronze mb-2">Homeowner Stories</p>
+            <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-charcoal">
+              Client Video Reels
+            </h2>
+          </div>
+          <p class="text-sm text-stone max-w-md leading-relaxed">
+            Hear directly from homeowners about our dimension-accurate execution, finish quality, and on-time handovers. Tap any reel to watch.
+          </p>
+        </div>
+
+        <!-- Horizontal swipe on mobile, 4-column grid on desktop -->
+        <div id="video-testimonials-grid" class="flex lg:grid lg:grid-cols-4 gap-5 overflow-x-auto lg:overflow-visible pb-4 lg:pb-0 reel-scroll no-scrollbar reveal">
+          <!-- Populated dynamically from VIDEO_TESTIMONIALS array -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. FILTERABLE PORTFOLIO GALLERY -->
+    <section id="portfolio" class="py-20 sm:py-24 bg-linen border-t hairline">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 reveal">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-[0.2em] text-bronze mb-2">Completed Work</p>
+            <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-charcoal">
+              Our Portfolio Gallery
+            </h2>
+          </div>
+
+          <!-- Filter Tabs -->
+          <div class="flex flex-wrap gap-2">
+            <button data-filter="all" class="filter-tab active px-5 py-2 rounded-full text-xs font-semibold border hairline bg-white text-stone transition-all">
+              All
+            </button>
+            <button data-filter="kitchen" class="filter-tab px-5 py-2 rounded-full text-xs font-semibold border hairline bg-white text-stone hover:border-bronze transition-all">
+              Kitchen
+            </button>
+            <button data-filter="wardrobe" class="filter-tab px-5 py-2 rounded-full text-xs font-semibold border hairline bg-white text-stone hover:border-bronze transition-all">
+              Wardrobe
+            </button>
+            <button data-filter="bedroom" class="filter-tab px-5 py-2 rounded-full text-xs font-semibold border hairline bg-white text-stone hover:border-bronze transition-all">
+              Bedroom
+            </button>
+            <button data-filter="foyer-crockery" class="filter-tab px-5 py-2 rounded-full text-xs font-semibold border hairline bg-white text-stone hover:border-bronze transition-all">
+              Foyer &amp; Crockery
+            </button>
+          </div>
+        </div>
+
+        <div id="portfolio-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 reveal">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. SIMPLE 4-STEP PROCESS -->
+    <section id="process" class="py-20 sm:py-24 bg-white border-t hairline">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+          <p class="text-xs font-semibold uppercase tracking-[0.2em] text-bronze mb-2">How It Works</p>
+          <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-charcoal mb-3">
+            From Measurement to Move-In
+          </h2>
+          <p class="text-sm text-stone">A calm, transparent 4-step workflow designed for complete peace of mind.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 reveal">
+          <div class="bg-linen rounded-3xl p-7 border hairline hover:border-bronze/50 transition-colors">
+            <span class="font-serif text-4xl font-bold text-bronze/40 block mb-4">01</span>
+            <h3 class="font-serif text-xl font-semibold text-charcoal mb-2">Free Site Visit &amp; Measurement</h3>
+            <p class="text-xs text-stone leading-relaxed">Our design team visits your home, takes exact laser measurements, and understands your storage needs.</p>
+          </div>
+
+          <div class="bg-linen rounded-3xl p-7 border hairline hover:border-bronze/50 transition-colors">
+            <span class="font-serif text-4xl font-bold text-bronze/40 block mb-4">02</span>
+            <h3 class="font-serif text-xl font-semibold text-charcoal mb-2">3D Design &amp; Material Selection</h3>
+            <p class="text-xs text-stone leading-relaxed">Preview realistic 3D renders and finalize laminates, acrylics, hardware, and lighting swatches.</p>
+          </div>
+
+          <div class="bg-linen rounded-3xl p-7 border hairline hover:border-bronze/50 transition-colors">
+            <span class="font-serif text-4xl font-bold text-bronze/40 block mb-4">03</span>
+            <h3 class="font-serif text-xl font-semibold text-charcoal mb-2">Precision Factory Build</h3>
+            <p class="text-xs text-stone leading-relaxed">Every modular panel is machine-cut and edge-banded at our factory for seamless durability.</p>
+          </div>
+
+          <div class="bg-linen rounded-3xl p-7 border hairline hover:border-bronze/50 transition-colors">
+            <span class="font-serif text-4xl font-bold text-bronze/40 block mb-4">04</span>
+            <h3 class="font-serif text-xl font-semibold text-charcoal mb-2">On-Time Handover</h3>
+            <p class="text-xs text-stone leading-relaxed">Clean installation, quality checks, and your keys handed over on schedule with a 10-year warranty.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 8. CLEAN FOOTER -->
+  <footer class="bg-charcoal text-white pt-16 pb-10">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+        <div class="md:col-span-5">
+          <div class="font-serif text-2xl font-semibold tracking-tight mb-3">Ultraspace Interio</div>
+          <p class="text-sm text-neutral-400 leading-relaxed max-w-sm mb-6">
+            Warm, modern, and dimension-transparent interior design. Crafted for Indian homes with factory precision and a 10-year material warranty.
+          </p>
+          <a
+            href="#calculator"
+            class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-bronze text-white text-xs font-semibold uppercase tracking-[0.12em] hover:bg-bronzeDark transition-all"
+          >
+            Book Free Consultation
+          </a>
+        </div>
+
+        <div class="md:col-span-3 space-y-2.5 text-sm text-neutral-300">
+          <p class="text-xs font-semibold uppercase tracking-[0.18em] text-bronze mb-4">Quick Links</p>
+          <a href="#services" class="block hover:text-white transition-colors">Services &amp; Spaces</a>
+          <a href="#calculator" class="block hover:text-white transition-colors">Quote Calculator</a>
+          <a href="#testimonials" class="block hover:text-white transition-colors">Video Testimonials</a>
+          <a href="#portfolio" class="block hover:text-white transition-colors">Portfolio Gallery</a>
+          <a href="#process" class="block hover:text-white transition-colors">Our Process</a>
+        </div>
+
+        <div class="md:col-span-4 space-y-2.5 text-sm text-neutral-300">
+          <p class="text-xs font-semibold uppercase tracking-[0.18em] text-bronze mb-4">Studio Contact</p>
+          <p>Indiranagar, 100 Feet Road, Bengaluru 560038 (Demo Address)</p>
+          <p><a href="tel:+919876543210" class="hover:text-bronze transition-colors">+91 98765 43210</a></p>
+          <p><a href="mailto:hello@ultraspaceinterio.in" class="hover:text-bronze transition-colors">hello@ultraspaceinterio.in</a></p>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-500">
+        <p>&copy; <span id="year"></span> Ultraspace Interio. All rights reserved.</p>
+        <p>Consultation-led studio &bull; Transparent dimension-based quotes</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 9. FLOATING WHATSAPP BUTTON -->
+  <a
+    id="floating-whatsapp"
+    href="https://wa.me/919876543210?text=Hello%20Ultraspace%20Interio!%20I%20would%20like%20to%20book%20a%20free%20interior%20consultation."
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Chat on WhatsApp"
+    class="fixed bottom-5 right-5 z-40 flex items-center gap-2.5 bg-[#25D366] hover:bg-[#1FB858] text-white px-4 py-3 rounded-full shadow-2xl shadow-emerald-900/25 transition-all hover:scale-105"
+  >
+    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+      <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0012.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.264 8.264 0 01-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 2.2 0 4.27.86 5.82 2.42a8.183 8.183 0 012.41 5.83c.02 4.54-3.68 8.23-8.22 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.07-.11-.23-.17-.48-.29z"/>
+    </svg>
+    <span class="hidden sm:inline text-xs font-bold tracking-wide">WhatsApp Us</span>
+  </a>
+
+  <!-- VIDEO TESTIMONIAL LIGHTBOX MODAL -->
+  <div
+    id="video-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-charcoal/90 backdrop-blur-md"
+    role="dialog"
+    aria-modal="true"
+  >
+    <div class="relative w-full max-w-md bg-charcoal rounded-3xl overflow-hidden border border-white/15 shadow-2xl">
+      <button
+        onclick="closeVideoModal()"
+        aria-label="Close video modal"
+        class="absolute top-3.5 right-3.5 z-20 w-9 h-9 rounded-full bg-black/60 text-white flex items-center justify-center hover:bg-bronze transition-colors"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" d="M6 6l12 12M18 6L6 18" />
+        </svg>
+      </button>
+
+      <div class="aspect-[9/14] max-h-[65vh] w-full bg-black relative">
+        <video
+          id="modal-video-player"
+          controls
+          playsinline
+          class="w-full h-full object-cover"
+        >
+          Your browser does not support HTML5 video.
+        </video>
+      </div>
+
+      <div class="p-5 bg-charcoal text-white">
+        <p id="vm-tag" class="text-[10px] font-semibold uppercase tracking-[0.18em] text-bronze mb-1"></p>
+        <h3 id="vm-name" class="font-serif text-xl font-semibold mb-1"></h3>
+        <p id="vm-quote" class="text-xs text-neutral-300 leading-relaxed mb-4"></p>
+        <a
+          id="vm-whatsapp-link"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="block text-center w-full py-3 rounded-full bg-bronze hover:bg-bronzeDark text-white text-xs font-semibold uppercase tracking-[0.12em] transition-colors"
+        >
+          Book a Similar Project
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- PORTFOLIO LIGHTBOX MODAL -->
+  <div
+    id="portfolio-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-charcoal/85 backdrop-blur-md"
+    role="dialog"
+    aria-modal="true"
+  >
+    <div class="relative w-full max-w-3xl bg-white rounded-3xl overflow-hidden shadow-2xl">
+      <button
+        onclick="closePortfolioModal()"
+        aria-label="Close project preview"
+        class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-white/90 text-charcoal flex items-center justify-center shadow hover:bg-charcoal hover:text-white transition-colors"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" d="M6 6l12 12M18 6L6 18" />
+        </svg>
+      </button>
+
+      <div class="aspect-[16/10] w-full bg-linen overflow-hidden">
+        <img id="pf-img" src="" alt="Portfolio project" class="w-full h-full object-cover" />
+      </div>
+      <div class="p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <p id="pf-meta" class="text-[11px] font-semibold uppercase tracking-[0.18em] text-bronze mb-1"></p>
+          <h3 id="pf-title" class="font-serif text-2xl sm:text-3xl font-semibold text-charcoal"></h3>
+        </div>
+        <button
+          id="pf-quote-btn"
+          class="px-6 py-3 rounded-full bg-charcoal text-white text-xs font-semibold uppercase tracking-[0.12em] hover:bg-bronze transition-all shrink-0"
+        >
+          Quote Similar Space
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast notification (never use alert()) -->
+  <div
+    id="toast"
+    class="fixed bottom-20 right-5 z-50 hidden px-5 py-3 rounded-2xl bg-charcoal text-white text-xs font-medium shadow-xl border border-bronze/40"
+  ></div>
+
+  <script>
+    // =========================================================================
+    // EASY CONFIGURATION (Update client's real WhatsApp number & video URLs)
+    // =========================================================================
+    const WHATSAPP_NUMBER = "919876543210";
+
+    const VIDEO_TESTIMONIALS = [
+      {
+        id: 'reel-1',
+        name: 'Ananya & Karthik R.',
+        tag: '3BHK Kitchen & Wardrobe',
+        duration: '0:58',
+        quote: '"Seeing the exact cost per dimension before starting made the entire journey stress-free."',
+        thumbnail: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=700&q=80',
+        videoUrl: 'https://www.w3schools.com/html/mov_bbb.mp4',
+      },
+      {
+        id: 'reel-2',
+        name: 'Meera & Siddharth',
+        tag: 'Kids Bedroom & Foyer',
+        duration: '1:12',
+        quote: '"The storage planning in our kids room and foyer exceeded everything we imagined."',
+        thumbnail: 'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=700&q=80',
+        videoUrl: 'https://www.w3schools.com/html/mov_bbb.mp4',
+      },
+      {
+        id: 'reel-3',
+        name: 'Rohan Desai',
+        tag: 'Premium Modular Kitchen',
+        duration: '0:46',
+        quote: '"Flawless factory finish and handed over right on the 45th day as promised."',
+        thumbnail: 'https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=700&q=80',
+        videoUrl: 'https://www.w3schools.com/html/mov_bbb.mp4',
+      },
+      {
+        id: 'reel-4',
+        name: 'Priya Nair',
+        tag: 'Crockery Unit & Guest Room',
+        duration: '1:05',
+        quote: '"Our backlit crockery unit is the first thing every guest compliments when they visit!"',
+        thumbnail: 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=700&q=80',
+        videoUrl: 'https://www.w3schools.com/html/mov_bbb.mp4',
+      },
+    ];
+
+    // Update year & floating WhatsApp link with configured number
+    document.getElementById('year').textContent = new Date().getFullYear();
+    document.getElementById('floating-whatsapp').href =
+      `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('Hello Ultraspace Interio! I would like to book a free interior consultation.')}`;
+
+    // =========================================================================
+    // Mobile Menu
+    // =========================================================================
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const menuOpen = document.getElementById('menu-open');
+    const menuClose = document.getElementById('menu-close');
+
+    function toggleMobileMenu() {
+      const hidden = mobileMenu.classList.toggle('hidden');
+      menuOpen.classList.toggle('hidden', !hidden);
+      menuClose.classList.toggle('hidden', hidden);
+    }
+    mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+    document.querySelectorAll('.mobile-link').forEach((link) => {
+      link.addEventListener('click', () => {
+        if (!mobileMenu.classList.contains('hidden')) toggleMobileMenu();
+      });
+    });
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 3000);
+    }
+
+    // =========================================================================
+    // 4. INTERACTIVE DIMENSION-BASED QUOTE CALCULATOR
+    // =========================================================================
+    const quoteUnits = [
+      {
+        id: 'kitchen',
+        name: 'Modular Kitchen',
+        desc: 'Base + wall cabinets with soft-close hardware',
+        enabled: true,
+        hasTiers: true,
+        tier: 'medium',
+        rates: { basic: 1650, medium: 2150, premium: 2850 },
+        width: 10,
+        height: 7,
+      },
+      {
+        id: 'wardrobe',
+        name: 'Wardrobe',
+        desc: 'Sliding or hinged wardrobe with internal drawers',
+        enabled: true,
+        hasTiers: true,
+        tier: 'medium',
+        rates: { basic: 1450, medium: 1850, premium: 2450 },
+        width: 8,
+        height: 7,
+      },
+      {
+        id: 'kidsBedroom',
+        name: 'Kids Bedroom',
+        desc: 'Study wall, storage & custom bed paneling',
+        enabled: false,
+        hasTiers: false,
+        rate: 1600,
+        width: 10,
+        height: 7,
+      },
+      {
+        id: 'guestBedroom',
+        name: 'Guest Bedroom',
+        desc: 'Compact closet, headboard & bedside joinery',
+        enabled: false,
+        hasTiers: false,
+        rate: 1550,
+        width: 9,
+        height: 7,
+      },
+      {
+        id: 'foyer',
+        name: 'Foyer Area',
+        desc: 'Shoe cabinet, paneling & mirror console',
+        enabled: false,
+        hasTiers: false,
+        rate: 1350,
+        width: 6,
+        height: 7,
+      },
+      {
+        id: 'crockery',
+        name: 'Crockery Unit',
+        desc: 'Glass display unit with warm LED profile',
+        enabled: true,
+        hasTiers: false,
+        rate: 1700,
+        width: 5,
+        height: 7,
+      },
+    ];
+
+    function formatINR(amount) {
+      return '₹' + Math.round(amount).toLocaleString('en-IN');
+    }
+
+    function getUnitRate(unit) {
+      return unit.hasTiers ? unit.rates[unit.tier] : unit.rate;
+    }
+
+    function getTierLabel(tier) {
+      return tier.charAt(0).toUpperCase() + tier.slice(1);
+    }
+
+    function renderCalculatorUnits() {
+      const container = document.getElementById('calculator-units');
+      container.innerHTML = quoteUnits
+        .map((unit) => {
+          const area = Math.max(0, Number(unit.width) || 0) * Math.max(0, Number(unit.height) || 0);
+          const rate = getUnitRate(unit);
+          const subtotal = area * rate;
+
+          const tierButtonsHTML = unit.hasTiers
+            ? `
+              <div class="mb-4">
+                <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-stone mb-2">Select Finish Tier</p>
+                <div class="grid grid-cols-3 gap-2">
+                  ${['basic', 'medium', 'premium']
+                    .map(
+                      (t) => `
+                        <button
+                          type="button"
+                          onclick="setUnitTier('${unit.id}', '${t}')"
+                          class="tier-pill ${unit.tier === t ? 'active' : ''} py-2.5 px-2 rounded-xl border hairline bg-linen text-center transition-all"
+                        >
+                          <span class="block text-xs font-semibold">${getTierLabel(t)}</span>
+                          <span class="block text-[10px] opacity-80">₹${unit.rates[t].toLocaleString('en-IN')}/sq.ft</span>
+                        </button>`
+                    )
+                    .join('')}
+                </div>
+              </div>`
+            : `<p class="text-xs text-stone mb-3">Standard Rate: <strong class="text-charcoal">₹${unit.rate.toLocaleString('en-IN')} / sq. ft.</strong></p>`;
+
+          return `
+            <div class="bg-white rounded-3xl p-5 sm:p-6 border transition-all ${unit.enabled ? 'border-bronze/60 shadow-md' : 'hairline opacity-90'}">
+              <div class="flex items-start justify-between gap-4">
+                <div>
+                  <h3 class="font-serif text-xl sm:text-2xl font-semibold text-charcoal">${unit.name}</h3>
+                  <p class="text-xs text-stone mt-0.5">${unit.desc}</p>
+                </div>
+
+                <!-- Toggle Switch -->
+                <label class="relative inline-flex items-center cursor-pointer shrink-0 mt-1">
+                  <input
+                    type="checkbox"
+                    class="sr-only unit-toggle"
+                    ${unit.enabled ? 'checked' : ''}
+                    onchange="toggleUnit('${unit.id}', this.checked)"
+                  />
+                  <div class="toggle-track w-11 h-6 bg-neutral-300 rounded-full transition-colors relative">
+                    <div class="toggle-thumb w-4 h-4 bg-white rounded-full shadow absolute top-1 left-1 transition-transform"></div>
+                  </div>
+                </label>
+              </div>
+
+              ${
+                unit.enabled
+                  ? `
+                    <div class="mt-5 pt-5 border-t hairline">
+                      ${tierButtonsHTML}
+                      <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 items-end">
+                        <div>
+                          <label class="block text-[11px] font-semibold uppercase tracking-[0.12em] text-stone mb-1.5">Width (ft)</label>
+                          <input
+                            type="number"
+                            min="1"
+                            max="100"
+                            step="0.5"
+                            value="${unit.width}"
+                            oninput="updateUnitDim('${unit.id}', 'width', this.value)"
+                            class="w-full px-3.5 py-2.5 rounded-xl bg-linen border hairline text-sm font-semibold text-charcoal focus:outline-none focus:border-bronze"
+                          />
+                        </div>
+                        <div>
+                          <label class="block text-[11px] font-semibold uppercase tracking-[0.12em] text-stone mb-1.5">Height (ft)</label>
+                          <input
+                            type="number"
+                            min="1"
+                            max="30"
+                            step="0.5"
+                            value="${unit.height}"
+                            oninput="updateUnitDim('${unit.id}', 'height', this.value)"
+                            class="w-full px-3.5 py-2.5 rounded-xl bg-linen border hairline text-sm font-semibold text-charcoal focus:outline-none focus:border-bronze"
+                          />
+                        </div>
+                        <div class="col-span-2 sm:col-span-1 bg-bronzeSoft rounded-xl px-3.5 py-2.5 text-right">
+                          <span class="block text-[10px] uppercase tracking-wider text-bronzeDark font-semibold">${area.toFixed(1)} sq. ft.</span>
+                          <span class="block text-sm font-bold text-charcoal">${formatINR(subtotal)}</span>
+                        </div>
+                      </div>
+                    </div>`
+                  : ''
+              }
+            </div>`;
+        })
+        .join('');
+
+      updateQuoteSummary();
+    }
+
+    function updateQuoteSummary() {
+      const activeUnits = quoteUnits.filter((u) => u.enabled);
+      const summaryList = document.getElementById('quote-summary-list');
+      const countBadge = document.getElementById('selected-count-badge');
+      const grandTotalEl = document.getElementById('quote-grand-total');
+
+      countBadge.textContent = `${activeUnits.length} ${activeUnits.length === 1 ? 'Unit' : 'Units'}`;
+
+      if (activeUnits.length === 0) {
+        summaryList.innerHTML = `
+          <div class="text-center py-8 text-sm text-stone bg-linen rounded-2xl border border-dashed border-stone/30">
+            Toggle on at least one unit to see your live estimate.
+          </div>`;
+        grandTotalEl.textContent = '₹0';
+        return;
+      }
+
+      let total = 0;
+      summaryList.innerHTML = activeUnits
+        .map((u) => {
+          const w = Math.max(0, Number(u.width) || 0);
+          const h = Math.max(0, Number(u.height) || 0);
+          const area = w * h;
+          const subtotal = area * getUnitRate(u);
+          total += subtotal;
+          const tierTag = u.hasTiers ? ` • ${getTierLabel(u.tier)}` : '';
+
+          return `
+            <div class="flex items-start justify-between gap-3 pb-3 border-b hairline last:border-0 last:pb-0">
+              <div>
+                <p class="text-sm font-semibold text-charcoal">${u.name}<span class="text-bronze font-medium">${tierTag}</span></p>
+                <p class="text-xs text-stone">${w} ft × ${h} ft = ${area.toFixed(1)} sq. ft.</p>
+              </div>
+              <p class="text-sm font-bold text-charcoal whitespace-nowrap">${formatINR(subtotal)}</p>
+            </div>`;
+        })
+        .join('');
+
+      grandTotalEl.textContent = formatINR(total);
+    }
+
+    function toggleUnit(id, checked) {
+      const unit = quoteUnits.find((u) => u.id === id);
+      if (unit) {
+        unit.enabled = checked;
+        renderCalculatorUnits();
+      }
+    }
+
+    function setUnitTier(id, tier) {
+      const unit = quoteUnits.find((u) => u.id === id);
+      if (unit) {
+        unit.tier = tier;
+        renderCalculatorUnits();
+      }
+    }
+
+    function updateUnitDim(id, field, value) {
+      const unit = quoteUnits.find((u) => u.id === id);
+      if (unit) {
+        unit[field] = value;
+        updateQuoteSummary();
+        // Update inline unit subtotal without losing input focus
+        const container = document.getElementById('calculator-units');
+        const idx = quoteUnits.indexOf(unit);
+        const card = container.children[idx];
+        if (card) {
+          const area = Math.max(0, Number(unit.width) || 0) * Math.max(0, Number(unit.height) || 0);
+          const badge = card.querySelector('.bg-bronzeSoft');
+          if (badge) {
+            badge.innerHTML = `
+              <span class="block text-[10px] uppercase tracking-wider text-bronzeDark font-semibold">${area.toFixed(1)} sq. ft.</span>
+              <span class="block text-sm font-bold text-charcoal">${formatINR(area * getUnitRate(unit))}</span>`;
+          }
+        }
+      }
+    }
+
+    function selectAndScrollToUnit(id) {
+      const unit = quoteUnits.find((u) => u.id === id);
+      if (unit) {
+        unit.enabled = true;
+        renderCalculatorUnits();
+      }
+      document.getElementById('calculator').scrollIntoView({ behavior: 'smooth' });
+      showToast(`${unit ? unit.name : 'Unit'} selected in Quote Calculator`);
+    }
+
+    function sendQuoteOnWhatsApp() {
+      const activeUnits = quoteUnits.filter((u) => u.enabled);
+      if (activeUnits.length === 0) {
+        showToast('Please select at least one unit to generate your quote.');
+        return;
+      }
+
+      const name = document.getElementById('client-name').value.trim();
+      const phone = document.getElementById('client-phone').value.trim();
+
+      let total = 0;
+      const lines = [
+        'Hello Ultraspace Interio!',
+        'I generated an interior quote on your website:',
+        '',
+      ];
+      if (name) lines.push(`Name: ${name}`);
+      if (phone) lines.push(`Phone: ${phone}`);
+      if (name || phone) lines.push('');
+
+      lines.push('*Selected Units & Dimensions:*');
+      activeUnits.forEach((u, i) => {
+        const w = Math.max(0, Number(u.width) || 0);
+        const h = Math.max(0, Number(u.height) || 0);
+        const area = w * h;
+        const subtotal = area * getUnitRate(u);
+        total += subtotal;
+        const tierText = u.hasTiers ? ` (${getTierLabel(u.tier)})` : '';
+        lines.push(`${i + 1}. ${u.name}${tierText}: ${w}×${h} ft (${area.toFixed(1)} sq.ft.) — ${formatINR(subtotal)}`);
+      });
+
+      lines.push('');
+      lines.push(`*Estimated Grand Total: ${formatINR(total)}*`);
+      lines.push('Please share the next steps for a free site visit.');
+
+      const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`;
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+      showToast('Opening WhatsApp with your quote breakdown...');
+    }
+
+    renderCalculatorUnits();
+
+    // =========================================================================
+    // 5. AESTHETIC VERTICAL VIDEO TESTIMONIALS
+    // =========================================================================
+    const videoGrid = document.getElementById('video-testimonials-grid');
+    videoGrid.innerHTML = VIDEO_TESTIMONIALS.map(
+      (v, idx) => `
+        <article
+          onclick="openVideoModal(${idx})"
+          class="video-card shrink-0 w-[76vw] sm:w-[260px] lg:w-auto aspect-[9/16] relative rounded-3xl overflow-hidden cursor-pointer group shadow-lg border hairline bg-charcoal"
+        >
+          <img
+            src="${v.thumbnail}"
+            onerror="this.onerror=null;this.src='https://placehold.co/450x800/1A1A1A/B08D57?text=Video+Reel';"
+            alt="${v.name} video testimonial"
+            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-black/25"></div>
+
+          <!-- Duration badge -->
+          <span class="absolute top-4 right-4 px-2.5 py-1 rounded-full bg-black/55 backdrop-blur-md text-white text-[11px] font-semibold">
+            ${v.duration}
+          </span>
+
+          <!-- Play Button with Pulse -->
+          <div class="absolute inset-0 flex items-center justify-center">
+            <div class="relative">
+              <span class="play-pulse absolute inset-0 rounded-full bg-white/50"></span>
+              <span class="relative w-14 h-14 rounded-full bg-white/95 text-charcoal flex items-center justify-center shadow-xl group-hover:bg-bronze group-hover:text-white transition-colors">
+                <svg class="w-5 h-5 ml-0.5 fill-current" viewBox="0 0 24 24">
+                  <path d="M8 5v14l11-7z" />
+                </svg>
+              </span>
+            </div>
+          </div>
+
+          <!-- Bottom Story Overlay -->
+          <div class="absolute bottom-0 left-0 right-0 p-5 text-white">
+            <p class="text-[10px] font-semibold uppercase tracking-[0.16em] text-bronze mb-1">${v.tag}</p>
+            <h3 class="font-serif text-xl font-semibold leading-snug mb-1.5">${v.name}</h3>
+            <p class="text-xs text-neutral-200 line-clamp-2 font-light">${v.quote}</p>
+          </div>
+        </article>`
+    ).join('');
+
+    const videoModal = document.getElementById('video-modal');
+    const modalVideoPlayer = document.getElementById('modal-video-player');
+
+    function openVideoModal(index) {
+      const v = VIDEO_TESTIMONIALS[index];
+      if (!v) return;
+      modalVideoPlayer.src = v.videoUrl;
+      modalVideoPlayer.poster = v.thumbnail;
+      document.getElementById('vm-tag').textContent = v.tag;
+      document.getElementById('vm-name').textContent = v.name;
+      document.getElementById('vm-quote').textContent = v.quote;
+      document.getElementById('vm-whatsapp-link').href =
+        `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(`Hello Ultraspace Interio! I just watched ${v.name}'s video (${v.tag}) and would love to discuss a similar project.`)}`;
+      videoModal.classList.remove('hidden');
+      videoModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+      modalVideoPlayer.play().catch(() => {});
+    }
+
+    function closeVideoModal() {
+      modalVideoPlayer.pause();
+      modalVideoPlayer.src = '';
+      videoModal.classList.add('hidden');
+      videoModal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    videoModal.addEventListener('click', (e) => {
+      if (e.target === videoModal) closeVideoModal();
+    });
+
+    // =========================================================================
+    // 6. FILTERABLE PORTFOLIO GALLERY
+    // =========================================================================
+    const portfolioItems = [
+      {
+        title: 'Warm Acrylic Island Kitchen',
+        category: 'kitchen',
+        meta: 'Kitchen • Indiranagar',
+        unitId: 'kitchen',
+        img: 'https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=900&q=80',
+      },
+      {
+        title: 'Fluted Glass Sliding Wardrobe',
+        category: 'wardrobe',
+        meta: 'Wardrobe • Whitefield',
+        unitId: 'wardrobe',
+        img: 'https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=900&q=80',
+      },
+      {
+        title: 'Minimalist Kids Study & Bedroom',
+        category: 'bedroom',
+        meta: 'Kids Bedroom • Koramangala',
+        unitId: 'kidsBedroom',
+        img: 'https://images.unsplash.com/photo-1617806118233-18e1de247200?auto=format&fit=crop&w=900&q=80',
+      },
+      {
+        title: 'Serene Guest Suite',
+        category: 'bedroom',
+        meta: 'Guest Bedroom • HSR Layout',
+        unitId: 'guestBedroom',
+        img: 'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=900&q=80',
+      },
+      {
+        title: 'Backlit Entry Foyer Console',
+        category: 'foyer-crockery',
+        meta: 'Foyer Area • Sadashivanagar',
+        unitId: 'foyer',
+        img: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80',
+      },
+      {
+        title: 'Tinted Glass Crockery Showcase',
+        category: 'foyer-crockery',
+        meta: 'Crockery Unit • Jayanagar',
+        unitId: 'crockery',
+        img: 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=900&q=80',
+      },
+    ];
+
+    const portfolioGrid = document.getElementById('portfolio-grid');
+
+    function renderPortfolio(filter = 'all') {
+      const list = filter === 'all' ? portfolioItems : portfolioItems.filter((p) => p.category === filter);
+      portfolioGrid.innerHTML = list
+        .map((p) => {
+          const idx = portfolioItems.indexOf(p);
+          return `
+            <article
+              onclick="openPortfolioModal(${idx})"
+              class="cursor-pointer group bg-white rounded-3xl overflow-hidden border hairline hover:border-bronze hover:shadow-xl transition-all"
+            >
+              <div class="aspect-[4/3] overflow-hidden bg-linen">
+                <img
+                  src="${p.img}"
+                  onerror="this.onerror=null;this.src='https://placehold.co/800x600/F2EEE8/1A1A1A?text=${encodeURIComponent(p.title)}';"
+                  alt="${p.title}"
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                />
+              </div>
+              <div class="p-5">
+                <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-bronze mb-1">${p.meta}</p>
+                <h3 class="font-serif text-xl font-semibold text-charcoal group-hover:text-bronze transition-colors">${p.title}</h3>
+              </div>
+            </article>`;
+        })
+        .join('');
+    }
+    renderPortfolio('all');
+
+    document.querySelectorAll('.filter-tab').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.filter-tab').forEach((t) => t.classList.remove('active'));
+        tab.classList.add('active');
+        renderPortfolio(tab.dataset.filter);
+      });
+    });
+
+    const portfolioModal = document.getElementById('portfolio-modal');
+    function openPortfolioModal(index) {
+      const p = portfolioItems[index];
+      if (!p) return;
+      document.getElementById('pf-img').src = p.img;
+      document.getElementById('pf-meta').textContent = p.meta;
+      document.getElementById('pf-title').textContent = p.title;
+      document.getElementById('pf-quote-btn').onclick = () => {
+        closePortfolioModal();
+        selectAndScrollToUnit(p.unitId);
+      };
+      portfolioModal.classList.remove('hidden');
+      portfolioModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+    function closePortfolioModal() {
+      portfolioModal.classList.add('hidden');
+      portfolioModal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+    portfolioModal.addEventListener('click', (e) => {
+      if (e.target === portfolioModal) closePortfolioModal();
+    });
+
+    // Global ESC key support for modals
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (!videoModal.classList.contains('hidden')) closeVideoModal();
+        if (!portfolioModal.classList.contains('hidden')) closePortfolioModal();
+      }
+    });
+
+    // Scroll Reveal Observer
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.1 }
+    );
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+  </script>
+</body>
+</html>
